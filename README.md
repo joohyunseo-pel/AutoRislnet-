@@ -96,7 +96,7 @@ The pipeline requires:
 
 The pipeline generates the following major output files:
 
-```
+
 - `*_cleared.pdb`: preprocessed chain-specific structure
 - `Adj`: residue adjacency matrix
 - `cn.txt`: residue contact numbers
@@ -109,7 +109,8 @@ The pipeline generates the following major output files:
 - `*_saturated_simple.mutfile`: Rosetta mutation file
 - `ddg_predictions.out`: Rosetta `ddg_monomer` output
 - `ddg_predictions_final_real_numbers.csv`: ranked predictions with restored residue numbering
-```
+
+
 ---
 # ConSurf Database Configuration 
 The automated AutoRiSLnet pipeline is intended to perform local ConSurf analysis using the UniRef90 sequence database.
