@@ -1,7 +1,8 @@
 # AutoRislnet
 AutoRislnet is an automated computational pipeline for identifying candidate residues and amino acid substitutions associated with improved protein stability. The pipeline integrates residue interaction network analysis, evolutionary conservation, solvent accessibility, and Rosetta-based stability prediction. 
 
-## Table of Contents
+---
+# Table of Contents
 
 - [Overview](#overview)
 - [Workflow](#workflow)
