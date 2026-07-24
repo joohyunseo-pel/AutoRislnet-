@@ -139,7 +139,6 @@ Users must establish this mapping before running the pipeline. If the `UNIPROT` 
 
 Rosetta FastRelax and `ddg_monomer` involve stochastic structural sampling. Therefore, independent runs may produce different numerical ΔΔG values or mutation rankings, even when the same input structure and mutfile are used. AutoRiSLnet should be regarded as a candidate-prioritization pipeline rather than a deterministic predictor of experimental thermostability. Predicted variants should be validated experimentally.
 
-## Citation 
 
-## License 
+
 
