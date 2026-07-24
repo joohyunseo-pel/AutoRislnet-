@@ -52,8 +52,16 @@ Negative ΔΔG values indictate mutations predicted to stabilize the protein rel
 - Rosetta (relax, ddg_monomer) 
 
 ## ConSurf Databse Configuration 
-The local ConSurf analysis in Autorislnet uses the UniRef90 sequence database for homologous sequence searches. 
+The automated AutoRiSLnet pipeline is intended to perform local ConSurf analysis using the UniRef90 sequence database.
 
-Consurf 1.0.5 does not directly accept UniRef90 as a database option and only recognizes predefined options such as UNIPROT and SWISSPROT. Therefore, the pipeline is executed using: --DB UNIPROT
+The ConSurf web server analysis used Swiss-Prot. However, compared with the Swiss-Prot-based analysis, a UniRef90-based analysis produced fewer residues marked with an asterisk (*) in the COLOR field of the consurf.grades output. An asterisk indicates that the conservation assignment for the corresponding residue is considered low confidence.
 
+ConSurf 1.0.5 does not directly accept UniRef90 as a database option and only recognizes predefined labels such as UNIPROT and SWISSPROT. Therefore, users should run ConSurf with:
 
+--DB UNIPROT
+
+and configure the local ConSurf installation so that the BLAST database path associated with the UNIPROT option points to a locally installed UniRef90 database.
+
+Under this configuration, UNIPROT is only the database label recognized by ConSurf, whereas UniRef90 is the sequence database actually searched.
+
+Users must establish this mapping before running the pipeline. If the UNIPROT option remains mapped to another database, such as Swiss-Prot, the retrieved homologs, conservation grades, and number of low-confidence assignments may differ.
