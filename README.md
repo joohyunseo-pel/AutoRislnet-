@@ -18,31 +18,31 @@ The pipeline performs the following major steps:
 The AutoRislnet consists of four main stages.
 <img width="1426" height="605" alt="image" src="https://github.com/user-attachments/assets/3ecf4928-1a14-431c-82f4-01b0b0302c39" />
 
-## 1. Residue interaction network analysis
-A residue interaction network is constructued from the input protein structure. Each amino acid residue is represented as a node, and residue-residue interactions are represented as edges. 
+### 1. Residue interaction network analysis
+A residue interaction network is constructed from the input protein structure. Each amino acid residue is represented as a node, and residue-residue interactions are represented as edges. 
 
 The following network descriptors are calculated for each residue:
 - contact number
 - Betweenness centrality
 - Closeness centrality
 
-## 2. Primary candidate-residue filtering
+### 2. Primary candidate-residue filtering
 Candidate residues are initially selected using the following criteria: 
 - Contact number ≤ 4
 - Standardized betweenness centrality < 0
 - Standardized closeness centrality > 0
 The centrality thresholds refer to standardized values calculated across residues in the analyzed protein structure.
 
-## 3. Secondary filtering 
+### 3. Secondary filtering 
 The initially selected residues are further filtered using evolutionary and structural information:
-- Consurf score between 1 and 3
-- Relative accessible surface area greather than 20%
+- ConSurf score between 1 and 3
+- Relative accessible surface area greater than 20%
 These criteria prioritize relatively variable and solvent-accessible residues while reducing the likelihood of disrupting highly conserved structural or functional regions.
 
-## 4. Mutation generation and stability prediction
+### 4. Mutation generation and stability prediction
 For each selected residue, all 19 non-native amino acid substitutions are generated. 
 The resulting variants are evaluated using Rosetta monomer ΔΔG calculations. Predicted variants are subsequently ranked according to their calculated stability changes. 
-Negative ΔΔG values indictate mutations predicted to stabilize the protein relative to the wild-type structure, wheareas positive values indicate predicted desatbilization. 
+Negative ΔΔG values indicate mutations predicted to stabilize the protein relative to the wild-type structure, whereas positive values indicate predicted destabilization. 
 
 ## Requirements
 - Octave
@@ -52,7 +52,7 @@ Negative ΔΔG values indictate mutations predicted to stabilize the protein rel
 - DSSP
 - Rosetta (relax, ddg_monomer) 
 
-## ConSurf Databse Configuration 
+## ConSurf Database Configuration 
 The automated AutoRiSLnet pipeline is intended to perform local ConSurf analysis using the UniRef90 sequence database.
 
 The ConSurf web server analysis used Swiss-Prot. However, compared with the Swiss-Prot-based analysis, a UniRef90-based analysis produced fewer residues marked with an asterisk (`*`) in the `COLOR` field of the `consurf.grades` output. An asterisk indicates that the conservation assignment for the corresponding residue is considered low confidence.
@@ -66,3 +66,51 @@ and configure the local ConSurf installation so that the BLAST database path ass
 Under this configuration, `UNIPROT` is only the database label recognized by ConSurf, whereas UniRef90 is the sequence database actually searched.
 
 Users must establish this mapping before running the pipeline. If the `UNIPROT` option remains mapped to another database, such as Swiss-Prot, the retrieved homologs, conservation grades, and number of low-confidence assignments may differ.
+
+## Usage
+Run the complete AutoRiSLnet pipeline using:
+
+```bash
+chmod +x scripts/autorislnet_full_run.sh
+nohup ./scripts/autorislnet_full_run.sh <pdb_file> <chain_id> > run.log 2>&1 &
+```
+
+Example:
+
+```nohup ./scripts/autorislnet_full_run.sh 4fer.pdb A > run.log 2>&1 &```
+
+The pipeline requires: 
+- `<pdb_file>`: input protein structure in PDB format
+- `<chain_id>`: target protein chain
+
+
+## Main Output Files
+
+The pipeline generates the following major output files:
+
+```
+- `*_cleared.pdb`: preprocessed chain-specific structure
+- `Adj`: residue adjacency matrix
+- `cn.txt`: residue contact numbers
+- `centrality.csv`: BC, CC, ZBC, and ZCC values
+- `parsed_conservation_scores.csv`: parsed ConSurf conservation scores
+- `*_rasa.csv`: residue-level relative accessible surface area
+- `*_all_merged.csv`: merged residue-level descriptors
+- `*_final_filtered.csv`: residues satisfying all filtering criteria
+- `*_renumbered_0001.pdb`: renumbered relaxed structure
+- `*_saturated_simple.mutfile`: Rosetta mutation file
+- `ddg_predictions.out`: Rosetta `ddg_monomer` output
+- `ddg_predictions_final_real_numbers.csv`: ranked predictions with restored residue numbering
+```
+
+## Residue Numbering
+
+
+## Rosetta Reproducibility
+
+Rosetta FastRelax and `ddg_monomer` involve stochastic structural sampling. Therefore, independent runs may produce different numerical ΔΔG values or mutation rankings, even when the same input structure and mutfile are used. AutoRiSLnet should be regarded as a candidate-prioritization pipeline rather than a deterministic predictor of experimental thermostability. Predicted variants should be validated experimentally.
+
+## Citation 
+
+## License 
+
