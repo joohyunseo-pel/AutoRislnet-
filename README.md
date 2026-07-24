@@ -71,7 +71,7 @@ Under this configuration, `UNIPROT` is only the database label recognized by Con
 Users must establish this mapping before running the pipeline. If the `UNIPROT` option remains mapped to another database, such as Swiss-Prot, the retrieved homologs, conservation grades, and number of low-confidence assignments may differ.
 
 ## Usage
-Run the complete AutoRiSLnet pipeline using:
+Run the complete Autorislnet pipeline using:
 
 ```bash
 chmod +x scripts/autorislnet_full_run.sh
