@@ -1,6 +1,21 @@
 # AutoRislnet
 AutoRislnet is an automated computational pipeline for identifying candidate residues and amino acid substitutions associated with improved protein stability. The pipeline integrates residue interaction network analysis, evolutionary conservation, solvent accessibility, and Rosetta-based stability prediction. 
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Workflow](#workflow)
+  - [1. Residue Interaction Network Analysis](#1-residue-interaction-network-analysis)
+  - [2. Primary Candidate-Residue Filtering](#2-primary-candidate-residue-filtering)
+  - [3. Secondary Filtering](#3-secondary-filtering)
+  - [4. Mutation Generation and Stability Prediction](#4-mutation-generation-and-stability-prediction)
+- [Requirements](#requirements)
+- [ConSurf Database Configuration](#consurf-database-configuration)
+- [Usage](#usage)
+- [Main Output Files](#main-output-files)
+- [Residue Numbering](#residue-numbering)
+- [Rosetta Reproducibility](#rosetta-reproducibility)
+  
 ## Overview 
 Protein thermostability engineering often requires screening a large number of possible mutation sites and amino acid substitutions. Autorislnet was developed to reduce this search space by systematically identifying structurally relevant and experimentally tractable candidate residues. 
 
