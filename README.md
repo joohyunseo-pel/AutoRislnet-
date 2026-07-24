@@ -16,6 +16,8 @@ The pipeline performs the following major steps:
 
 ## Workflow 
 The AutoRislnet consists of four main stages.
+<img width="1426" height="605" alt="image" src="https://github.com/user-attachments/assets/3ecf4928-1a14-431c-82f4-01b0b0302c39" />
+
 ## 1. Residue interaction network analysis
 A residue interaction network is constructued from the input protein structure. Each amino acid residue is represented as a node, and residue-residue interactions are represented as edges. 
 
