@@ -17,9 +17,37 @@ The pipeline performs the following major steps:
 ## Workflow 
 The AutoRislnet consists of four main stages.
 ## 1. Residue interaction network analysis
-A ressidue interaction network is constructued from the input protein structure. Each amino acid residue is represented as a node, and residue-residue interactions are represented as edges. 
+A residue interaction network is constructued from the input protein structure. Each amino acid residue is represented as a node, and residue-residue interactions are represented as edges. 
 
 The following network descriptors are calculated for each residue:
 - contact number
 - Betweenness centrality
-- Closeness centrality 
+- Closeness centrality
+
+## 2. Primary candidate-residue filtering
+Candidate residues are initially selected using the following criteria: 
+- Contact number ≤ 4
+- Standardized betweenness centrality < 0
+- Standardized closeness centrality > 0
+The centrality thresholds refer to standardized values calculated across residues in the analyzed protein structure.
+
+## 3. Secondary filtering 
+The initially selected residues are further filtered using evolutionary and structural information:
+- Consurf score between 1 and 3
+- Relative accessible surface area greather than 20%
+These criteria prioritize relatively variable and solvent-accessible residues while reducing the likelihood of disrupting highly conserved structural or functional regions.
+
+## 4. Mutation generation and stability prediction
+For each selected residue, all 19 non-native amino acid substitutions are generated. 
+The resulting variants are evaluated using Rosetta monomer ΔΔG calculations. Predicted variants are subsequently ranked according to their calculated stability changes. 
+Negative ΔΔG values indictate mutations predicted to stabilize the protein relative to the wild-type structure, wheareas positive values indicate predicted desatbilization. 
+
+## Requirements 
+AutoRislnet requires Python 3 and the following major dependencies:
+- NetworkX
+- FreeSASA
+External programs are required:
+- Rosetta
+- Consurf
+
+
