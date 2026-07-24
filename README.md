@@ -50,7 +50,10 @@ Negative ΔΔG values indicate mutations predicted to stabilize the protein rela
 - Perl
 - Consurf 1.0.5
 - DSSP
-- Rosetta (relax, ddg_monomer) 
+- Rosetta
+  - `relax.linuxgccrelease`
+  - `ddg_monomer_linuxgccrelease`
+
 
 ## ConSurf Database Configuration 
 The automated AutoRiSLnet pipeline is intended to perform local ConSurf analysis using the UniRef90 sequence database.
