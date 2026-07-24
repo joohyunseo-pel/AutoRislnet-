@@ -47,7 +47,6 @@ Negative ΔΔG values indictate mutations predicted to stabilize the protein rel
 - NetworkX
 - Perl
 - Consurf 1.0.5
-- 
 - DSSP
 - Rosetta (relax, ddg_monomer) 
 
