@@ -131,8 +131,19 @@ Users must establish this mapping before running the pipeline. If the `UNIPROT` 
 ---
 # Residue Numbering
 
+Protein structures may use different starting residue numbers depending on
+their original PDB numbering. 
+For Rosetta `ddg_monomer` analysis, the input PDB structure is renumbered so
+that the first residue starts at 1. The residue numbers in the `*_saturated_simple.mutfile` are
+adjusted accordingly to match the renumbered PDB structure.
 
+For example, if the original PDB chain starts at residue 4, original residue
+26 is renumbered as residue 23. A mutation such as `Y26A` is therefore written
+as `Y23A` in the Rosetta mutfile, allowing Rosetta to apply the mutation to the
+intended residue in the renumbered structure.
 
+After the ΔΔG calculation, the original PDB residue numbering is restored in
+the `ddg_predictions_final_real_numbers.csv`.
 
 ---
 # Rosetta Reproducibility
